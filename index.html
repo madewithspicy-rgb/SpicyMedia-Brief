@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Brief — Facebook & Instagram | Spicy Media</title>
+<style>
+:root{--o:#F47B1F;--odim:rgba(244,123,31,0.12);--ob:rgba(244,123,31,0.35);--bg:#0D0D0D;--s1:#161616;--s2:#1E1E1E;--b:rgba(255,255,255,0.08);--bh:rgba(255,255,255,0.18);--t:#FFF;--t2:rgba(255,255,255,0.55);--t3:rgba(255,255,255,0.28);--r:6px;--rl:12px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Inter','Segoe UI',sans-serif;background:var(--bg);color:var(--t);min-height:100vh;-webkit-font-smoothing:antialiased}
+.hdr{padding:20px 32px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--b)}
+.logo{font-size:17px;font-weight:800;letter-spacing:0.12em}
+.badge{display:flex;align-items:center;gap:7px;background:var(--odim);border:1px solid var(--ob);border-radius:30px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--o);letter-spacing:0.04em;text-transform:uppercase}
+.prog-track{height:2px;background:rgba(255,255,255,0.06)}
+.prog-fill{height:2px;background:var(--o);transition:width 0.4s cubic-bezier(.4,0,.2,1);width:20%}
+.page{max-width:640px;margin:0 auto;padding:48px 24px 100px}
+.step{display:none}.step.on{display:block}
+.smeta{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.snum{font-size:11px;font-weight:700;color:var(--o);letter-spacing:0.1em;text-transform:uppercase}
+.ssep{width:1px;height:12px;background:var(--bh)}
+.sof{font-size:11px;color:var(--t3);letter-spacing:0.06em}
+.stitle{font-size:28px;font-weight:800;line-height:1.2;margin-bottom:6px;letter-spacing:-0.02em}
+.sdesc{font-size:14px;color:var(--t2);margin-bottom:36px;line-height:1.6}
+.blk{background:var(--s1);border:1px solid var(--b);border-radius:var(--rl);padding:24px;margin-bottom:14px}
+.blk-lbl{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:18px}
+.field{margin-bottom:20px}.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.field .hint{font-size:12px;color:var(--t3);margin-bottom:7px;line-height:1.55}
+.field input,.field textarea{width:100%;padding:12px 15px;border:1px solid var(--b);border-radius:var(--r);font-size:14px;color:var(--t);background:var(--s1);resize:vertical;font-family:inherit;transition:border-color 0.15s,background 0.15s;line-height:1.55}
+.field textarea{min-height:90px}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--o);background:var(--s2)}
+.field input::placeholder,.field textarea::placeholder{color:var(--t3)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rg{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.ro{padding:9px 16px;border:1px solid var(--b);border-radius:var(--r);font-size:13px;cursor:pointer;color:var(--t2);transition:all 0.15s;user-select:none;font-weight:500;background:var(--s1)}
+.ro:hover{border-color:var(--bh);color:var(--t)}
+.ro.sel{border-color:var(--o);color:var(--o);background:var(--odim)}
+.nav{display:flex;align-items:center;justify-content:space-between;margin-top:36px}
+.bbk{padding:12px 22px;border:1px solid var(--b);border-radius:var(--r);font-size:14px;cursor:pointer;background:transparent;color:var(--t2);font-weight:500;font-family:inherit;transition:all 0.15s}
+.bbk:hover{border-color:var(--bh);color:var(--t)}
+.bnx{padding:13px 30px;border:none;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;background:var(--o);color:#fff;font-family:inherit;transition:background 0.15s;letter-spacing:0.02em}
+.bnx:hover{background:#da6b14}.bnx:active{transform:scale(0.98)}
+.bnx:disabled{background:rgba(244,123,31,0.4);cursor:default}
+.dots{display:flex;gap:5px;align-items:center}
+.dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,0.15);transition:all 0.25s}
+.dot.dn{background:rgba(244,123,31,0.5)}
+.dot.cu{background:var(--o);width:18px;border-radius:3px}
+.ty{text-align:center;padding:80px 20px 40px}
+.ty-icon{width:64px;height:64px;background:var(--odim);border:1px solid var(--ob);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:28px}
+.ty h2{font-size:26px;font-weight:800;letter-spacing:-0.02em;margin-bottom:12px}
+.ty p{font-size:15px;color:var(--t2);line-height:1.7;max-width:400px;margin:0 auto}
+.admin-page{max-width:780px;margin:0 auto;padding:40px 24px 100px}
+.admin-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;flex-wrap:wrap;gap:12px}
+.admin-title{font-size:22px;font-weight:800;letter-spacing:-0.02em}
+.admin-sub{font-size:13px;color:var(--t3);margin-top:3px}
+.a-loading{text-align:center;padding:60px 20px;color:var(--t3);font-size:14px}
+.empty-state{text-align:center;padding:80px 20px}
+.empty-icon{font-size:40px;margin-bottom:12px}
+.empty-state p{font-size:15px;color:var(--t3)}
+.brief-card{background:var(--s1);border:1px solid var(--b);border-radius:var(--rl);padding:22px 24px;margin-bottom:14px}
+.bc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}
+.bc-name{font-size:17px;font-weight:800;letter-spacing:-0.01em}
+.bc-prod{font-size:13px;color:var(--t2);margin-top:3px;line-height:1.4}
+.bc-date{font-size:12px;color:var(--t3);white-space:nowrap;flex-shrink:0}
+.bc-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.pill{display:inline-flex;padding:4px 11px;border-radius:30px;font-size:11px;font-weight:600;background:var(--s2);border:1px solid var(--b);color:var(--t2)}
+.pill.o{background:var(--odim);border-color:var(--ob);color:var(--o)}
+.bc-btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn-an{padding:10px 20px;border:none;border-radius:var(--r);font-size:13px;font-weight:700;cursor:pointer;background:var(--o);color:#fff;font-family:inherit;transition:background 0.15s;white-space:nowrap}
+.btn-an:hover{background:#da6b14}
+.btn-an:disabled{background:rgba(244,123,31,0.35);cursor:default}
+.btn-sm{padding:10px 14px;border:1px solid var(--b);border-radius:var(--r);font-size:13px;cursor:pointer;background:transparent;color:var(--t2);font-family:inherit;transition:all 0.15s;white-space:nowrap}
+.btn-sm:hover{border-color:var(--bh);color:var(--t)}
+.btn-del{padding:10px 14px;border:1px solid var(--b);border-radius:var(--r);font-size:13px;cursor:pointer;background:transparent;color:var(--t3);font-family:inherit;transition:all 0.15s}
+.btn-del:hover{border-color:#EF5350;color:#EF5350}
+.bc-data{display:none;margin-top:16px;padding-top:16px;border-top:1px solid var(--b)}
+.bc-data.open{display:block}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.di{background:var(--s2);border-radius:var(--r);padding:10px 13px}
+.di.wide{grid-column:1/-1}
+.dk{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px}
+.dv{font-size:13px;color:var(--t);line-height:1.5;word-break:break-word}
+.dv.empty{color:var(--t3);font-style:italic}
+.aw{margin-top:16px;padding-top:16px;border-top:1px solid var(--b)}
+.spin{width:28px;height:28px;border:2px solid rgba(255,255,255,0.08);border-top-color:var(--o);border-radius:50%;animation:sp 0.75s linear infinite;margin:20px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.mrow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.mc{background:var(--s2);border-radius:var(--r);padding:13px}
+.ml{font-size:9px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:6px}
+.mv{font-size:20px;font-weight:800}
+.mv.ok{color:#4CAF50}.mv.wn{color:var(--o)}.mv.ms{color:#EF5350}
+.msb{font-size:11px;font-weight:700;padding:4px 10px;border-radius:30px;display:inline-block}
+.msb.ok{background:rgba(76,175,80,0.12);color:#4CAF50}
+.msb.wn{background:var(--odim);color:var(--o)}
+.msb.ms{background:rgba(239,83,80,0.12);color:#EF5350}
+.rc{background:var(--bg);border:1px solid var(--b);border-radius:var(--r);padding:14px 16px;margin-bottom:8px}
+.rch{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.rch h4{font-size:13px;font-weight:700}
+.rc p{font-size:12px;color:var(--t2);line-height:1.6}
+.tag{display:inline-flex;padding:2px 9px;border-radius:30px;font-size:10px;font-weight:700;flex-shrink:0}
+.tok{background:rgba(76,175,80,0.12);color:#4CAF50}
+.twn{background:var(--odim);color:var(--o)}
+.tms{background:rgba(239,83,80,0.12);color:#EF5350}
+.adiv{font-size:10px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:0.08em;padding:4px 0 10px;border-bottom:1px solid var(--b);margin:14px 0 10px}
+.qp{border-left:2px solid var(--o);padding:9px 13px;margin-bottom:7px;font-size:12px;color:var(--t2);line-height:1.55;background:var(--odim);border-radius:0 var(--r) var(--r) 0}
+.foot{text-align:center;padding:20px;font-size:11px;color:var(--t3);letter-spacing:0.04em}
+@media(max-width:560px){.g2,.dg{grid-template-columns:1fr}.mrow{grid-template-columns:1fr 1fr}.stitle{font-size:22px}.hdr{padding:16px 20px}.page,.admin-page{padding:32px 16px 80px}.bc-top{flex-direction:column}}
+</style>
+</head>
+<body>
+
+<div class="hdr">
+  <div class="logo">SPICY MEDIA</div>
+  <div class="badge">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--o)"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.989C18.343 21.129 22 16.99 22 12c0-5.523-4.477-10-10-10z"/></svg>
+    Facebook & Instagram
+  </div>
+</div>
+<div class="prog-track"><div class="prog-fill" id="prog"></div></div>
+
+<!-- CLIENT -->
+<div id="client-view">
+<div class="page">
+
+<div class="step on" id="s1">
+  <div class="smeta"><span class="snum">Шаг 1</span><div class="ssep"></div><span class="sof">из 5</span></div>
+  <div class="stitle">О компании и продукте</div>
+  <div class="sdesc">Расскажите о вашем бизнесе — это основа для построения рекламной стратегии.</div>
+  <div class="blk">
+    <div class="blk-lbl">Бизнес</div>
+    <div class="field"><label>Юридическое название компании</label><input id="f1" placeholder="Например: ABC Services LLC"></div>
+    <div class="field"><label>Торговое название (если отличается)</label><div class="hint">Имя, которое видит клиент</div><input id="f1b" placeholder="Название для клиентов"></div>
+    <div class="field"><label>Основной продукт / услуга для рекламы</label><textarea id="f2" placeholder="Что именно рекламируем? Опишите подробно"></textarea></div>
+    <div class="g2">
+      <div class="field"><label>Средний чек</label><input id="f3" placeholder="Например: $500 – $2 000"></div>
+      <div class="field"><label>Рабочая почта</label><div class="hint">Для регистрации сервисов</div><input type="email" id="femail" placeholder="email@company.com"></div>
+    </div>
+    <div class="field"><label>Самый сильный оффер</label><div class="hint">Главное УТП — что цепляет клиента сильнее всего?</div><textarea id="f19" placeholder="Например: постоплата, результат за 7 дней, гарантия возврата"></textarea></div>
+  </div>
+  <div class="nav"><div></div><div style="display:flex;align-items:center;gap:16px"><div class="dots" id="d1"></div><button class="bnx" onclick="go(2)">Далее →</button></div></div>
+</div>
+
+<div class="step" id="s2">
+  <div class="smeta"><span class="snum">Шаг 2</span><div class="ssep"></div><span class="sof">из 5</span></div>
+  <div class="stitle">Аудитория и рынок</div>
+  <div class="sdesc">Чем точнее вы опишете клиента — тем точнее мы настроим таргет.</div>
+  <div class="blk">
+    <div class="blk-lbl">Целевая аудитория</div>
+    <div class="field"><label>Портреты ЦА (3–5 типажей)</label><div class="hint">География, возраст, пол, платёжеспособность, боли</div><textarea id="f4" style="min-height:120px" placeholder="Портрет 1: мужчина 30–45, США...&#10;Портрет 2: ..."></textarea></div>
+  </div>
+  <div class="blk">
+    <div class="blk-lbl">Конкуренты</div>
+    <div class="field"><label>Основные конкуренты (3–5)</label><div class="hint">Названия и ссылки на их Instagram / сайты</div><textarea id="f5" placeholder="1. Название — instagram.com/...&#10;2. ..."></textarea></div>
+    <div class="field"><label>Ваши реальные преимущества</label><textarea id="f6" placeholder="Что отличает вас от рынка — честно и конкретно"></textarea></div>
+  </div>
+  <div class="nav"><button class="bbk" onclick="go(1)">← Назад</button><div style="display:flex;align-items:center;gap:16px"><div class="dots" id="d2"></div><button class="bnx" onclick="go(3)">Далее →</button></div></div>
+</div>
+
+<div class="step" id="s3">
+  <div class="smeta"><span class="snum">Шаг 3</span><div class="ssep"></div><span class="sof">из 5</span></div>
+  <div class="stitle">Реклама и метрики</div>
+  <div class="sdesc">Расскажите об опыте с рекламой и ключевых показателях бизнеса.</div>
+  <div class="blk">
+    <div class="blk-lbl">Опыт с рекламой</div>
+    <div class="field"><label>Запускали рекламные кампании ранее?</label>
+      <div class="rg">
+        <div class="ro" onclick="pick(this,'f7','Да, были результаты')">Да, были результаты</div>
+        <div class="ro" onclick="pick(this,'f7','Да, без результата')">Да, без результата</div>
+        <div class="ro" onclick="pick(this,'f7','Нет, первый раз')">Нет, первый раз</div>
+      </div><input type="hidden" id="f7">
+    </div>
+    <div class="field"><label>Результаты прошлых кампаний</label><div class="hint">Лиды, CPL, бюджет, что работало / не работало</div><textarea id="f8" placeholder="Например: лид выходил $9–12, бюджет $500/мес..."></textarea></div>
+    <div class="field"><label>Текущие каналы привлечения</label><textarea id="f10" placeholder="Facebook, Instagram, сарафан, SEO..."></textarea></div>
+  </div>
+  <div class="blk">
+    <div class="blk-lbl">Ключевые метрики</div>
+    <div class="g2">
+      <div class="field"><label>Стоимость клиента (CPS)</label><input id="f11" placeholder="Например: $100"></div>
+      <div class="field"><label>Стоимость заявки (CPL)</label><input id="f12" placeholder="Например: $10–12"></div>
+    </div>
+    <div class="g2">
+      <div class="field"><label>LTV клиента</label><input id="f13" placeholder="Цикл жизни / повторные покупки"></div>
+      <div class="field"><label>Срок принятия решения</label><input id="f14" placeholder="Например: день в день"></div>
+    </div>
+  </div>
+  <div class="nav"><button class="bbk" onclick="go(2)">← Назад</button><div style="display:flex;align-items:center;gap:16px"><div class="dots" id="d3"></div><button class="bnx" onclick="go(4)">Далее →</button></div></div>
+</div>
+
+<div class="step" id="s4">
+  <div class="smeta"><span class="snum">Шаг 4</span><div class="ssep"></div><span class="sof">из 5</span></div>
+  <div class="stitle">Инфраструктура</div>
+  <div class="sdesc">Технические детали, которые нужны для запуска.</div>
+  <div class="blk">
+    <div class="blk-lbl">Рекламный кабинет и бюджет</div>
+    <div class="field"><label>Есть доступ к рекламному кабинету Facebook?</label>
+      <div class="rg">
+        <div class="ro" onclick="pick(this,'f9','Да, передам доступы')">Да, передам доступы</div>
+        <div class="ro" onclick="pick(this,'f9','Нет, нужно создать')">Нет, нужно создать</div>
+        <div class="ro" onclick="pick(this,'f9','Есть человек, поможет')">Есть человек, поможет</div>
+      </div><input type="hidden" id="f9">
+    </div>
+    <div class="field"><label>Стратегия по рекламному бюджету</label>
+      <div class="rg">
+        <div class="ro" onclick="pick(this,'f15','Есть своя стратегия')">Есть своя стратегия</div>
+        <div class="ro" onclick="pick(this,'f15','Последую вашему совету')">Последую вашему совету</div>
+      </div><input type="hidden" id="f15">
+    </div>
+  </div>
+  <div class="blk">
+    <div class="blk-lbl">CRM и команда</div>
+    <div class="field"><label>Есть CRM-система?</label><div class="hint">Какую используете, нужно ли подвязывать лиды?</div><textarea id="f17" placeholder="Например: Kommo CRM. Интеграцию обсудим."></textarea></div>
+    <div class="field"><label>Отдел продаж</label><div class="hint">Кто будет обрабатывать входящие заявки?</div><textarea id="f18" placeholder="Например: 6 менеджеров, обрабатывают в течение 15 мин"></textarea></div>
+  </div>
+  <div class="nav"><button class="bbk" onclick="go(3)">← Назад</button><div style="display:flex;align-items:center;gap:16px"><div class="dots" id="d4"></div><button class="bnx" onclick="go(5)">Далее →</button></div></div>
+</div>
+
+<div class="step" id="s5">
+  <div class="smeta"><span class="snum">Шаг 5</span><div class="ssep"></div><span class="sof">из 5</span></div>
+  <div class="stitle">Материалы для работы</div>
+  <div class="sdesc">Медиаматериалы и наработки для создания креативов.</div>
+  <div class="blk">
+    <div class="blk-lbl">Контент</div>
+    <div class="field"><label>Ссылки на фото и видео материалы</label><div class="hint">Google Drive, Dropbox или прямые ссылки</div><textarea id="f16" placeholder="https://drive.google.com/..."></textarea></div>
+    <div class="field"><label>Наработки по офферам и креативам</label><div class="hint">Если уже есть готовые материалы — прикрепите ссылки</div><textarea id="f20" placeholder="Ссылки на прошлые объявления, тексты, баннеры"></textarea></div>
+    <div class="field"><label>Что важно о бизнесе, что мы не спросили?</label><textarea id="fex" placeholder="Любая важная информация для команды"></textarea></div>
+  </div>
+  <div class="nav">
+    <button class="bbk" onclick="go(4)">← Назад</button>
+    <div style="display:flex;align-items:center;gap:16px">
+      <div class="dots" id="d5"></div>
+      <button class="bnx" id="submit-btn" onclick="submitBrief()">Отправить бриф →</button>
+    </div>
+  </div>
+</div>
+
+<div class="step" id="s-ty">
+  <div class="ty">
+    <div class="ty-icon">✓</div>
+    <h2>Бриф отправлен!</h2>
+    <p>Спасибо — ваши ответы получены. Наш менеджер свяжется с вами в ближайшее время, чтобы обсудить детали и следующие шаги.</p>
+  </div>
+</div>
+
+</div>
+</div>
+
+<!-- ADMIN -->
+<div id="admin-view" style="display:none">
+<div class="admin-page">
+  <div class="admin-hdr">
+    <div>
+      <div class="admin-title">Панель менеджера — FB & IG</div>
+      <div class="admin-sub" id="admin-sub">Загрузка брифов...</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn-sm" onclick="loadBriefs()">↻ Обновить</button>
+      <button class="btn-sm" onclick="exportAll()">↓ Экспорт в CSV</button>
+    </div>
+  </div>
+  <div id="briefs-list"><div class="a-loading">Загружаем брифы из Google Sheets...</div></div>
+</div>
+</div>
+
+<div class="foot">© 2024 Spicy Media LLC</div>
+
+<script>
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbwcH2_Ap-sWJWLE_memwkrL7d8RsJ8tea6QGJAlgx5JbYEm2hzvKQGGSesNaqxnUmip/exec';
+var isAdmin = window.location.search.indexOf('admin') !== -1;
+var cur = 1;
+var T = 5;
+var allBriefs = [];
+
+var LABELS = {
+  company:'Юр. название', brand:'Торговое название', product:'Продукт / услуга',
+  avg_check:'Средний чек', email:'Почта', offer:'Оффер',
+  audience:'Аудитория', competitors:'Конкуренты', advantages:'Преимущества',
+  had_ads:'Запускали рекламу', past_results:'Результаты кампаний',
+  channels:'Каналы привлечения', cps:'CPS', cpl:'CPL', ltv:'LTV',
+  decision_time:'Срок решения', cabinet_access:'Доступ к кабинету',
+  budget_strategy:'Стратегия бюджета', crm:'CRM', sales_team:'Отдел продаж',
+  materials:'Материалы', creatives:'Готовые креативы', extra:'Доп. информация'
+};
+
+var WIDE_KEYS = ['product','audience','competitors','advantages','past_results','offer','extra','materials','creatives'];
+
+function init() {
+  if (isAdmin) {
+    document.getElementById('client-view').style.display = 'none';
+    document.getElementById('admin-view').style.display = 'block';
+    document.querySelector('.prog-track').style.display = 'none';
+    loadBriefs();
+  } else {
+    drawDots('d1');
+    document.getElementById('prog').style.width = '20%';
+  }
+}
+
+function drawDots(id) {
+  var el = document.getElementById(id);
+  if (!el) return;
+  el.innerHTML = '';
+  for (var i = 1; i <= T; i++) {
+    var d = document.createElement('div');
+    d.className = 'dot' + (i < cur ? ' dn' : i === cur ? ' cu' : '');
+    el.appendChild(d);
+  }
+}
+
+function go(n) {
+  document.getElementById('s' + cur).classList.remove('on');
+  cur = n;
+  document.getElementById('s' + cur).classList.add('on');
+  document.getElementById('prog').style.width = (cur / T * 100) + '%';
+  var ids = ['d1','d2','d3','d4','d5'];
+  for (var i = 0; i < ids.length; i++) drawDots(ids[i]);
+  window.scrollTo(0, 0);
+}
+
+function pick(el, fid, val) {
+  var opts = el.closest('.rg').querySelectorAll('.ro');
+  for (var i = 0; i < opts.length; i++) opts[i].classList.remove('sel');
+  el.classList.add('sel');
+  document.getElementById(fid).value = val;
+}
+
+function gv(id) {
+  var el = document.getElementById(id);
+  return el ? el.value : '';
+}
+
+function collect() {
+  return {
+    id: Date.now(),
+    ts: new Date().toLocaleString('ru-RU'),
+    platform: 'Facebook & Instagram',
+    company: gv('f1'), brand: gv('f1b'), product: gv('f2'),
+    avg_check: gv('f3'), email: gv('femail'), offer: gv('f19'),
+    audience: gv('f4'), competitors: gv('f5'), advantages: gv('f6'),
+    had_ads: gv('f7'), past_results: gv('f8'), channels: gv('f10'),
+    cps: gv('f11'), cpl: gv('f12'), ltv: gv('f13'), decision_time: gv('f14'),
+    cabinet_access: gv('f9'), budget_strategy: gv('f15'),
+    crm: gv('f17'), sales_team: gv('f18'),
+    materials: gv('f16'), creatives: gv('f20'), extra: gv('fex')
+  };
+}
+
+function submitBrief() {
+  var btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'Отправляем...';
+  var data = collect();
+  fetch(GAS_URL, {
+    method: 'POST',
+    body: JSON.stringify(data)
+  })
+  .then(function() {
+    document.getElementById('s5').classList.remove('on');
+    document.getElementById('s-ty').classList.add('on');
+    document.getElementById('prog').style.width = '100%';
+    window.scrollTo(0, 0);
+  })
+  .catch(function() {
+    btn.disabled = false;
+    btn.textContent = 'Отправить бриф →';
+    alert('Ошибка отправки. Проверьте интернет и попробуйте ещё раз.');
+  });
+}
+
+function loadBriefs() {
+  document.getElementById('briefs-list').innerHTML = '<div class="a-loading">Загружаем брифы из Google Sheets...</div>';
+  fetch(GAS_URL)
+  .then(function(r) { return r.json(); })
+  .then(function(data) {
+    if (data.status === 'ok') {
+      allBriefs = data.briefs || [];
+      renderAdmin();
+    } else {
+      document.getElementById('briefs-list').innerHTML = '<div class="empty-state"><p style="color:#EF5350">Ошибка загрузки: ' + (data.message || 'неизвестная ошибка') + '</p></div>';
+    }
+  })
+  .catch(function(e) {
+    document.getElementById('briefs-list').innerHTML = '<div class="empty-state"><p style="color:#EF5350">Не удалось подключиться к Google Sheets</p></div>';
+  });
+}
+
+function renderAdmin() {
+  var count = allBriefs.length;
+  document.getElementById('admin-sub').textContent = count
+    ? (count + ' ' + (count === 1 ? 'бриф' : count < 5 ? 'брифа' : 'брифов') + ' · последнее обновление ' + new Date().toLocaleTimeString('ru-RU'))
+    : 'Брифов пока нет';
+
+  if (!count) {
+    document.getElementById('briefs-list').innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div><p>Клиенты ещё не заполнили ни одного брифа</p></div>';
+    return;
+  }
+
+  var html = '';
+  for (var i = 0; i < allBriefs.length; i++) {
+    html += buildCard(allBriefs[i], i);
+  }
+  document.getElementById('briefs-list').innerHTML = html;
+}
+
+function buildCard(b, idx) {
+  var name = b.company || b.brand || 'Без названия';
+  var prod = b.product ? (b.product.length > 70 ? b.product.slice(0, 70) + '...' : b.product) : '—';
+
+  var pills = '';
+  if (b.email) pills += '<span class="pill">' + b.email + '</span>';
+  if (b.avg_check) pills += '<span class="pill o">' + b.avg_check + '</span>';
+  if (b.had_ads) pills += '<span class="pill">' + b.had_ads + '</span>';
+  if (b.cpl) pills += '<span class="pill">CPL: ' + b.cpl + '</span>';
+
+  var dataHtml = '<div class="dg">';
+  for (var key in LABELS) {
+    var wide = WIDE_KEYS.indexOf(key) !== -1;
+    var val = b[key] || '';
+    dataHtml += '<div class="di' + (wide ? ' wide' : '') + '"><div class="dk">' + LABELS[key] + '</div><div class="dv' + (!val ? ' empty' : '') + '">' + (val || 'не заполнено') + '</div></div>';
+  }
+  dataHtml += '</div>';
+
+  return '<div class="brief-card" id="bc-' + idx + '">' +
+    '<div class="bc-top"><div><div class="bc-name">' + name + '</div><div class="bc-prod">' + prod + '</div></div><div class="bc-date">' + b.ts + '</div></div>' +
+    '<div class="bc-pills">' + pills + '</div>' +
+    '<div class="bc-btns">' +
+      '<button class="btn-an" id="btn-' + idx + '" onclick="analyzeBrief(' + idx + ')">Анализировать →</button>' +
+      '<button class="btn-sm" onclick="toggleData(' + idx + ')">Показать ответы</button>' +
+      '<button class="btn-sm" onclick="exportOne(' + idx + ')">↓ CSV</button>' +
+    '</div>' +
+    '<div class="bc-data" id="bd-' + idx + '">' + dataHtml + '</div>' +
+    '<div class="aw" id="aw-' + idx + '" style="display:none"></div>' +
+  '</div>';
+}
+
+function toggleData(idx) {
+  var el = document.getElementById('bd-' + idx);
+  var btn = document.getElementById('bc-' + idx).querySelectorAll('.btn-sm')[0];
+  var isOpen = el.classList.contains('open');
+  el.classList.toggle('open');
+  btn.textContent = isOpen ? 'Показать ответы' : 'Скрыть ответы';
+}
+
+async function analyzeBrief(idx) {
+  var b = allBriefs[idx];
+  var btn = document.getElementById('btn-' + idx);
+  var aw = document.getElementById('aw-' + idx);
+  btn.disabled = true;
+  btn.textContent = 'Анализируется...';
+  aw.style.display = 'block';
+  aw.innerHTML = '<div class="spin"></div>';
+
+  var prompt = 'Ты старший специалист по Facebook и Instagram рекламе. Проанализируй клиентский бриф профессионально.\n\nБРИФ:\n' + JSON.stringify(b, null, 2) + '\n\nОтветь ТОЛЬКО валидным JSON без markdown:\n{\n"client_name":"название",\n"fill_score":число 0-100,\n"readiness":"готов к запуску|нужны уточнения|много пробелов",\n"sections":[{"title":"раздел","status":"ok|warn|miss","comment":"вывод 1-2 предложения"}],\n"strengths":"сильные стороны 2-3 предложения",\n"risks":"риски и проблемы 2-3 предложения",\n"missing_questions":["вопрос клиенту","..."]\n}';
+
+  try {
+    var resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1200, messages: [{ role: 'user', content: prompt }] })
+    });
+    var data = await resp.json();
+    var text = data.content.map(function(i) { return i.text || ''; }).join('');
+    var r = JSON.parse(text.replace(/```json|```/g, '').trim());
+    aw.innerHTML = buildAnalysis(r);
+  } catch(e) {
+    aw.innerHTML = '<div class="rc"><p style="color:#EF5350">Ошибка при анализе. Попробуйте ещё раз.</p></div>';
+  }
+  btn.disabled = false;
+  btn.textContent = '↻ Обновить анализ';
+}
+
+function buildAnalysis(r) {
+  var sc = Math.round(r.fill_score);
+  var scl = sc >= 75 ? 'ok' : sc >= 50 ? 'wn' : 'ms';
+  var stcl = r.readiness === 'готов к запуску' ? 'ok' : r.readiness === 'нужны уточнения' ? 'wn' : 'ms';
+
+  var html = '<div class="mrow">' +
+    '<div class="mc"><div class="ml">Заполненность</div><div class="mv ' + scl + '">' + sc + '%</div></div>' +
+    '<div class="mc"><div class="ml">Платформа</div><div class="mv" style="font-size:14px;margin-top:4px">FB & IG</div></div>' +
+    '<div class="mc"><div class="ml">Статус</div><span class="msb ' + stcl + '">' + r.readiness + '</span></div>' +
+  '</div>';
+
+  if (r.strengths) html += '<div class="rc"><div class="rch"><span class="tag tok">✓ Сильные стороны</span></div><p>' + r.strengths + '</p></div>';
+  if (r.risks) html += '<div class="rc"><div class="rch"><span class="tag twn">! Риски</span></div><p>' + r.risks + '</p></div>';
+
+  if (r.sections && r.sections.length) {
+    html += '<div class="adiv">По разделам</div>';
+    for (var i = 0; i < r.sections.length; i++) {
+      var s = r.sections[i];
+      var tag = s.status === 'ok' ? '<span class="tag tok">✓ Ок</span>' : s.status === 'warn' ? '<span class="tag twn">! Уточнить</span>' : '<span class="tag tms">✕ Пусто</span>';
+      html += '<div class="rc"><div class="rch">' + tag + '<h4>' + s.title + '</h4></div><p>' + s.comment + '</p></div>';
+    }
+  }
+
+  if (r.missing_questions && r.missing_questions.length) {
+    html += '<div class="adiv">Вопросы для дозаполнения</div>';
+    for (var j = 0; j < r.missing_questions.length; j++) {
+      html += '<div class="qp">' + r.missing_questions[j] + '</div>';
+    }
+  }
+
+  return html;
+}
+
+function exportOne(idx) {
+  var b = allBriefs[idx];
+  var rows = [['Поле','Значение']];
+  for (var k in LABELS) {
+    rows.push([LABELS[k], String(b[k] || '').replace(/"/g, '""')]);
+  }
+  dlCSV(rows, 'brief_' + (b.company || idx) + '.csv');
+}
+
+function exportAll() {
+  if (!allBriefs.length) { alert('Нет брифов для экспорта'); return; }
+  var keys = Object.keys(LABELS);
+  var rows = [['Дата','Компания'].concat(keys.map(function(k) { return LABELS[k]; }))];
+  for (var i = 0; i < allBriefs.length; i++) {
+    var b = allBriefs[i];
+    var row = [b.ts, b.company || b.brand || ''];
+    for (var j = 0; j < keys.length; j++) row.push(String(b[keys[j]] || '').replace(/"/g, '""'));
+    rows.push(row);
+  }
+  dlCSV(rows, 'briefs_all_' + Date.now() + '.csv');
+}
+
+function dlCSV(rows, name) {
+  var csv = rows.map(function(r) { return r.map(function(c) { return '"' + c + '"'; }).join(','); }).join('\n');
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' }));
+  a.download = name;
+  a.click();
+}
+
+init();
+</script>
+</body>
+</html>
